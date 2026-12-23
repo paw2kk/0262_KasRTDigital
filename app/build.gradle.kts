@@ -51,4 +51,20 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Navigasi dan MVVM
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+
+// Penyimpanan token
+    implementation(libs.androidx.datastore.preferences)
+
+// REST API
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp.logging)
+
+// Menampilkan foto bukti
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }
