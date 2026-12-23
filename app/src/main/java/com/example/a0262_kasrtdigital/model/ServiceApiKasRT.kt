@@ -50,4 +50,15 @@ interface ServiceApiKasRT {
 
     @PATCH("api/profile")
     suspend fun ubahProfil(@Body request: ProfilRequest): ProfilResponse
+
+    @GET("api/tagihan/saya")
+    suspend fun ambilTagihanSaya(
+        @Query("q") cari: String?,
+        @Query("bulan") bulan: Int?,
+        @Query("tahun") tahun: Int?,
+        @Query("status") status: String?
+    ): List<Tagihan>
+
+    @POST("api/tagihan/massal")
+    suspend fun buatTagihanMassal(@Body request: TagihanMassalRequest): TagihanMassalResponse
 }

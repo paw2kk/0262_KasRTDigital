@@ -15,6 +15,8 @@ interface ContainerApp {
     val repositoriAuth: RepositoriAuth
     val repositoriIuran: RepositoriIuran
     val repositoriWarga: RepositoriWarga
+
+    val repositoriTagihan: RepositoriTagihan
 }
 
 class ContainerAplikasi(context: Context) : ContainerApp {
@@ -46,4 +48,7 @@ class ContainerAplikasi(context: Context) : ContainerApp {
     override val repositoriAuth: RepositoriAuth by lazy { JaringanRepositoriAuth(api, sesi) }
 
     override val repositoriWarga: RepositoriWarga by lazy { JaringanRepositoriWarga(api) }
+
+    override val repositoriTagihan: RepositoriTagihan by lazy { JaringanRepositoriTagihan(api) }
+
 }
