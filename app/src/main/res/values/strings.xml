@@ -71,4 +71,9 @@
     <string name="beranda_role">Masuk sebagai %1$s</string>
 
     <string name="search_due">Cari nama iuran</string>
+
+    <string name="title_add_due">Tambah Jenis Iuran</string>
+    <string name="title_edit_due">Ubah Jenis Iuran</string>
+    <string name="error_amount">Nominal harus lebih dari 0</string>
+    <string name="confirm_delete_due">Hapus jenis iuran %1$s?</string>
 </resources>

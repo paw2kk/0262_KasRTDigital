@@ -11,7 +11,12 @@ object PenyediaViewModel {
         initializer { AuthViewModel(aplikasiKasRT().container.repositoriAuth) }
         initializer { RegisterViewModel(aplikasiKasRT().container.repositoriAuth) }
         initializer { BerandaViewModel(aplikasiKasRT().container.repositoriAuth) }
-        initializer { IuranViewModel(aplikasiKasRT().container.repositoriIuran) }
+        initializer {
+            IuranViewModel(
+                aplikasiKasRT().container.repositoriIuran,
+                aplikasiKasRT().container.repositoriAuth
+            )
+        }
     }
 }
 
