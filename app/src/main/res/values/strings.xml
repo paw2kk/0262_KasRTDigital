@@ -89,4 +89,11 @@
     <string name="title_temp_password">Password Sementara</string>
     <string name="temp_password_note">Catat dan sampaikan ke warga. Password ini tidak akan ditampilkan lagi.</string>
     <string name="action_close">Tutup</string>
+
+    <string name="title_change_password">Ganti Password</string>
+    <string name="label_password_old">Password Lama</string>
+    <string name="label_password_new">Password Baru</string>
+    <string name="must_change_note">Ganti password sementara sebelum melanjutkan.</string>
+    <string name="profile_saved">Profil berhasil disimpan</string>
+    <string name="error_new_password">Minimal 8 karakter dan berbeda dari password lama</string>
 </resources>

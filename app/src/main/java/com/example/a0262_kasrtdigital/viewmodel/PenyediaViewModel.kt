@@ -17,6 +17,7 @@ object PenyediaViewModel {
                 aplikasiKasRT().container.repositoriAuth
             )
         }
+        initializer { ProfilViewModel(aplikasiKasRT().container.repositoriAuth) }
         initializer { WargaViewModel(aplikasiKasRT().container.repositoriWarga) }
     }
 }
