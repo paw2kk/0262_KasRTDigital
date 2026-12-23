@@ -58,4 +58,10 @@
     <!-- Dashboard -->
     <string name="label_overdue_residents">Warga Menunggak</string>
     <string name="label_waiting_verification">Menunggu Verifikasi</string>
+
+    <string name="login_subtitle">Catat dan pantau iuran RT dengan mudah</string>
+    <string name="action_show">Lihat</string>
+    <string name="action_hide">Sembunyikan</string>
+    <string name="login_success">Selamat datang, %1$s (%2$s)</string>
+    <string name="error_server">Terjadi kesalahan pada server</string>
 </resources>
