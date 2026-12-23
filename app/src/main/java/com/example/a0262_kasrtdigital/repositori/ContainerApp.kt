@@ -14,6 +14,7 @@ private const val BASE_URL = "http://paw.tailcd0c5e.ts.net/"
 interface ContainerApp {
     val repositoriAuth: RepositoriAuth
     val repositoriIuran: RepositoriIuran
+    val repositoriWarga: RepositoriWarga
 }
 
 class ContainerAplikasi(context: Context) : ContainerApp {
@@ -43,4 +44,6 @@ class ContainerAplikasi(context: Context) : ContainerApp {
     override val repositoriIuran: RepositoriIuran by lazy { JaringanRepositoriIuran(api) }
 
     override val repositoriAuth: RepositoriAuth by lazy { JaringanRepositoriAuth(api, sesi) }
+
+    override val repositoriWarga: RepositoriWarga by lazy { JaringanRepositoriWarga(api) }
 }
