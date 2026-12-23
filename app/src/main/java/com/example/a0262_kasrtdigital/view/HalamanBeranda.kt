@@ -29,6 +29,7 @@ import com.example.a0262_kasrtdigital.viewmodel.PenyediaViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HalamanBeranda(
+    onBukaIuran: () -> Unit,
     onKeluar: () -> Unit,
     viewModel: BerandaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -63,11 +64,11 @@ fun HalamanBeranda(
         ) {
             role?.let { Text(stringResource(R.string.beranda_role, it)) }
 
-            menu.forEach { judul ->
+                menu.forEach { judul ->
                 // Diaktifkan saat halamannya sudah dibuat
                 Button(
-                    onClick = {},
-                    enabled = false,
+                    onClick = { if (judul == R.string.menu_dues) onBukaIuran() },
+                    enabled = judul == R.string.menu_dues,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.button_height))
