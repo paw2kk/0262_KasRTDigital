@@ -1,4 +1,4 @@
-`package com.example.a0262_kasrtdigital
+package com.example.a0262_kasrtdigital
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
