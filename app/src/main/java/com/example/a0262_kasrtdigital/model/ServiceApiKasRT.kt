@@ -1,8 +1,12 @@
 package com.example.a0262_kasrtdigital.model
 
+import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ServiceApiKasRT {
@@ -15,4 +19,16 @@ interface ServiceApiKasRT {
 
     @GET("api/jenis-iuran")
     suspend fun ambilJenisIuran(@Query("q") cari: String): List<JenisIuran>
+
+    @POST("api/jenis-iuran")
+    suspend fun tambahJenisIuran(@Body request: JenisIuranRequest): JenisIuran
+
+    @PUT("api/jenis-iuran/{id}")
+    suspend fun ubahJenisIuran(
+        @Path("id") id: String,
+        @Body request: JenisIuranRequest
+    ): JenisIuran
+
+    @DELETE("api/jenis-iuran/{id}")
+    suspend fun hapusJenisIuran(@Path("id") id: String): Response<Unit>
 }

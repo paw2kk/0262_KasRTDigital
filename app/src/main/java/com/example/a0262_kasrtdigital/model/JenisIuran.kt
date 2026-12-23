@@ -9,3 +9,10 @@ data class JenisIuran(
     val periode: String,
     val deskripsi: String?
 )
+
+data class JenisIuranRequest(
+    @SerializedName("nama_iuran") val namaIuran: String,
+    val nominal: Long,
+    val periode: String,
+    val deskripsi: String?
+)
