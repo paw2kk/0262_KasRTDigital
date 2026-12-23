@@ -37,7 +37,7 @@ import com.example.a0262_kasrtdigital.viewmodel.PenyediaViewModel
 @Composable
 fun HalamanLogin(
     onDaftarClick: () -> Unit,
-    onLoginBerhasil: () -> Unit,
+    onLoginBerhasil: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -45,7 +45,7 @@ fun HalamanLogin(
     var lihatPassword by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(state.user) {
-        if (state.user != null) onLoginBerhasil()
+        state.user?.let { onLoginBerhasil(it.wajibGantiPassword) }
     }
 
     Column(

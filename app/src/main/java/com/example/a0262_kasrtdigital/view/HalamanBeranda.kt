@@ -31,6 +31,7 @@ import com.example.a0262_kasrtdigital.viewmodel.PenyediaViewModel
 fun HalamanBeranda(
     onBukaWarga: () -> Unit,
     onBukaIuran: () -> Unit,
+    onBukaProfil: () -> Unit,
     onKeluar: () -> Unit,
     viewModel: BerandaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -70,6 +71,7 @@ fun HalamanBeranda(
                 val aksi: (() -> Unit)? = when (judul) {
                     R.string.menu_residents -> onBukaWarga
                     R.string.menu_dues -> onBukaIuran
+                    R.string.menu_profile -> onBukaProfil
                     else -> null
                 }
                 Button(
