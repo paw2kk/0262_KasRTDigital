@@ -2,6 +2,7 @@ package com.example.a0262_kasrtdigital.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +13,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -54,6 +56,11 @@ fun HalamanWarga(
                     }
                 }
             )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(onClick = viewModel::bukaTambah) {
+                Text(stringResource(R.string.action_add))
+            }
         }
     ) { innerPadding ->
         Column(
@@ -85,16 +92,29 @@ fun HalamanWarga(
                 else -> LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_s)
+                    ),
+                    contentPadding = PaddingValues(
+                        bottom = dimensionResource(R.dimen.logo_size)
                     )
                 ) {
                     items(state.daftar, key = { it.id }) { warga ->
-                        KartuWarga(warga) { aksi -> viewModel.minta(warga, aksi) }
+                        KartuWarga(
+                            warga = warga,
+                            onUbah = { viewModel.bukaUbah(warga) },
+                            onAksi = { aksi -> viewModel.minta(warga, aksi) }
+                        )
                     }
                 }
             }
         }
     }
 
+    state.form?.let {
+        DialogFormWarga(it, viewModel::ubahForm, viewModel::simpan, viewModel::tutupForm)
+    }
+    state.passwordSementara?.let {
+        DialogPasswordSementara(it, viewModel::tutupPassword)
+    }
     state.konfirmasi?.let { target ->
         AlertDialog(
             onDismissRequest = viewModel::batal,
@@ -128,7 +148,7 @@ fun HalamanWarga(
 }
 
 @Composable
-private fun KartuWarga(warga: Warga, onAksi: (AksiStatus) -> Unit) {
+private fun KartuWarga(warga: Warga, onUbah: () -> Unit, onAksi: (AksiStatus) -> Unit) {
     val (status, aksi) = when (warga.statusAkun) {
         "AKTIF" -> R.string.status_active to AksiStatus.NONAKTIFKAN
         "NONAKTIF" -> R.string.status_inactive to AksiStatus.AKTIFKAN
@@ -140,12 +160,14 @@ private fun KartuWarga(warga: Warga, onAksi: (AksiStatus) -> Unit) {
             Text(warga.namaLengkap, style = MaterialTheme.typography.titleMedium)
             Text(warga.nik)
             Text(warga.noHp)
+            Text(stringResource(status), color = MaterialTheme.colorScheme.secondary)
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.End
             ) {
-                Text(stringResource(status), color = MaterialTheme.colorScheme.secondary)
+                TextButton(onClick = onUbah) {
+                    Text(stringResource(R.string.action_edit))
+                }
                 TextButton(onClick = { onAksi(aksi) }) {
                     Text(stringResource(labelAksi(aksi)))
                 }

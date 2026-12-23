@@ -8,12 +8,28 @@ import androidx.lifecycle.viewModelScope
 import com.example.a0262_kasrtdigital.R
 import com.example.a0262_kasrtdigital.model.AksiStatus
 import com.example.a0262_kasrtdigital.model.Warga
+import com.example.a0262_kasrtdigital.model.WargaRequest
 import com.example.a0262_kasrtdigital.repositori.RepositoriWarga
 import java.io.IOException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
+
+data class FormWarga(
+    val id: String? = null,
+    val nik: String = "",
+    val nama: String = "",
+    val noHp: String = "",
+    val diperiksa: Boolean = false,
+    val menyimpan: Boolean = false,
+    val pesan: Pesan? = null
+) {
+    val errorNik get() = diperiksa && nik.length != 16
+    val errorNama get() = diperiksa && nama.isBlank()
+    val errorNoHp get() = diperiksa && noHp.removePrefix("+").length !in 9..15
+    val adaError get() = errorNik || errorNama || errorNoHp
+}
 
 data class KonfirmasiStatus(
     val warga: Warga,
@@ -27,6 +43,8 @@ data class WargaUiState(
     val daftar: List<Warga> = emptyList(),
     val loading: Boolean = true,
     val pesan: Pesan? = null,
+    val form: FormWarga? = null,
+    val passwordSementara: String? = null,
     val konfirmasi: KonfirmasiStatus? = null
 )
 
@@ -58,6 +76,54 @@ class WargaViewModel(private val repositori: RepositoriWarga) : ViewModel() {
                 uiState.copy(loading = false, pesan = Pesan(server = e.pesanServer()))
             } catch (e: IOException) {
                 uiState.copy(loading = false, pesan = Pesan(lokal = R.string.error_network))
+            }
+        }
+    }
+
+    fun bukaTambah() {
+        uiState = uiState.copy(form = FormWarga())
+    }
+
+    fun bukaUbah(warga: Warga) {
+        uiState = uiState.copy(
+            form = FormWarga(warga.id, warga.nik, warga.namaLengkap, warga.noHp)
+        )
+    }
+
+    fun ubahForm(form: FormWarga) {
+        uiState = uiState.copy(form = form)
+    }
+
+    fun tutupForm() {
+        if (uiState.form?.menyimpan != true) uiState = uiState.copy(form = null)
+    }
+
+    fun tutupPassword() {
+        uiState = uiState.copy(passwordSementara = null)
+    }
+
+    fun simpan() {
+        val awal = uiState.form ?: return
+        if (awal.menyimpan) return
+        val form = awal.copy(diperiksa = true, pesan = null)
+        uiState = uiState.copy(form = form)
+        if (form.adaError) return
+
+        uiState = uiState.copy(form = form.copy(menyimpan = true))
+        viewModelScope.launch {
+            try {
+                val password = repositori.simpan(
+                    form.id,
+                    WargaRequest(form.nik, form.nama.trim(), form.noHp)
+                )
+                uiState = uiState.copy(form = null, passwordSementara = password)
+                muat()
+            } catch (e: HttpException) {
+                val pesan = Pesan(server = e.pesanServer())
+                uiState = uiState.copy(form = form.copy(pesan = pesan))
+            } catch (e: IOException) {
+                val pesan = Pesan(lokal = R.string.error_network)
+                uiState = uiState.copy(form = form.copy(pesan = pesan))
             }
         }
     }

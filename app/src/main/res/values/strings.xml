@@ -83,4 +83,10 @@
     <string name="action_deactivate">Nonaktifkan</string>
     <string name="action_activate">Aktifkan</string>
     <string name="confirm_status">%1$s akun %2$s?</string>
+
+    <string name="title_add_resident">Tambah Warga</string>
+    <string name="title_edit_resident">Ubah Data Warga</string>
+    <string name="title_temp_password">Password Sementara</string>
+    <string name="temp_password_note">Catat dan sampaikan ke warga. Password ini tidak akan ditampilkan lagi.</string>
+    <string name="action_close">Tutup</string>
 </resources>

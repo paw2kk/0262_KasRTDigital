@@ -4,6 +4,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -34,6 +35,12 @@ interface ServiceApiKasRT {
 
     @GET("api/warga")
     suspend fun ambilWarga(@Query("q") cari: String): List<Warga>
+
+    @POST("api/warga")
+    suspend fun tambahWarga(@Body request: WargaRequest): WargaBaruResponse
+
+    @PATCH("api/warga/{id}")
+    suspend fun ubahWarga(@Path("id") id: String, @Body request: WargaRequest): Warga
 
     @POST("api/warga/{id}/{aksi}")
     suspend fun ubahStatusWarga(@Path("id") id: String, @Path("aksi") aksi: String): Warga

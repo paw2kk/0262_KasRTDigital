@@ -10,6 +10,16 @@ data class Warga(
     @SerializedName("status_akun") val statusAkun: String
 )
 
+data class WargaRequest(
+    val nik: String,
+    @SerializedName("nama_lengkap") val namaLengkap: String,
+    @SerializedName("no_hp") val noHp: String
+)
+
+data class WargaBaruResponse(
+    @SerializedName("password_sementara") val passwordSementara: String
+)
+
 enum class AksiStatus(val path: String) {
     SETUJUI("setujui"),
     NONAKTIFKAN("nonaktifkan"),
