@@ -1,0 +1,43 @@
+package com.example.a0262_kasrtdigital.repositori
+
+import android.content.Context
+import com.example.a0262_kasrtdigital.model.PenyimpananSesi
+import com.example.a0262_kasrtdigital.model.ServiceApiKasRT
+import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
+private const val BASE_URL = "http://paw.tailcd0c5e.ts.net/"
+
+interface ContainerApp {
+    val repositoriAuth: RepositoriAuth
+}
+
+class ContainerAplikasi(context: Context) : ContainerApp {
+
+    private val sesi = PenyimpananSesi(context)
+
+    private val client = OkHttpClient.Builder()
+        .addInterceptor { chain ->
+            val token = runBlocking { sesi.ambilToken() }
+            val request = chain.request().newBuilder()
+            if (token != null) request.header("Authorization", "Bearer $token")
+            chain.proceed(request.build())
+        }
+        // BASIC tidak mencatat password maupun token
+        .addInterceptor(HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BASIC
+        })
+        .build()
+
+    private val api = Retrofit.Builder()
+        .baseUrl(BASE_URL)
+        .client(client)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+        .create(ServiceApiKasRT::class.java)
+
+    override val repositoriAuth: RepositoriAuth by lazy { JaringanRepositoriAuth(api, sesi) }
+}
