@@ -1,5 +1,6 @@
 package com.example.a0262_kasrtdigital
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,6 +16,9 @@ import com.example.a0262_kasrtdigital.ui.theme._0262_KasRTDigitalTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (Build.VERSION.SDK_INT >= 37) {
+            requestPermissions(arrayOf("android.permission.ACCESS_LOCAL_NETWORK"), 1)
+        }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
