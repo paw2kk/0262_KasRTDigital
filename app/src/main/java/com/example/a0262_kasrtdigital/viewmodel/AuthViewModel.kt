@@ -8,11 +8,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.a0262_kasrtdigital.R
 import com.example.a0262_kasrtdigital.model.LoginRequest
-import com.example.a0262_kasrtdigital.model.PesanResponse
 import com.example.a0262_kasrtdigital.model.User
 import com.example.a0262_kasrtdigital.repositori.RepositoriAuth
-import com.google.gson.Gson
-import com.google.gson.JsonParseException
 import java.io.IOException
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
@@ -63,7 +60,7 @@ class AuthViewModel(private val repositori: RepositoriAuth) : ViewModel() {
                 val user = repositori.login(LoginRequest(uiState.nik, uiState.password))
                 uiState.copy(loading = false, password = "", user = user)
             } catch (e: HttpException) {
-                val pesan = bacaPesan(e)
+                val pesan = e.pesanServer()
                 uiState.copy(
                     loading = false,
                     pesanServer = pesan,
@@ -73,12 +70,5 @@ class AuthViewModel(private val repositori: RepositoriAuth) : ViewModel() {
                 uiState.copy(loading = false, pesanLokal = R.string.error_network)
             }
         }
-    }
-
-    // Mengambil "message" dari respons error backend
-    private fun bacaPesan(e: HttpException): String? = try {
-        Gson().fromJson(e.response()?.errorBody()?.string(), PesanResponse::class.java)?.message
-    } catch (ex: JsonParseException) {
-        null
     }
 }
