@@ -9,6 +9,7 @@ import com.example.a0262_kasrtdigital.AplikasiKasRT
 object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer { AuthViewModel(aplikasiKasRT().container.repositoriAuth) }
+        initializer { RegisterViewModel(aplikasiKasRT().container.repositoriAuth) }
     }
 }
 
