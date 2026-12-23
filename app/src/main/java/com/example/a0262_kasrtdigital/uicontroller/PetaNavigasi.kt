@@ -1,0 +1,32 @@
+package com.example.a0262_kasrtdigital.uicontroller
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.a0262_kasrtdigital.view.HalamanLogin
+import com.example.a0262_kasrtdigital.view.HalamanRegister
+
+@Composable
+fun PetaNavigasi() {
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = DestinasiLogin.route) {
+        composable(DestinasiLogin.route) {
+            Scaffold { innerPadding ->
+                HalamanLogin(
+                    onDaftarClick = {
+                        navController.navigate(DestinasiRegister.route) { launchSingleTop = true }
+                    },
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
+        }
+        composable(DestinasiRegister.route) {
+            HalamanRegister(onKembali = { navController.navigateUp() })
+        }
+    }
+}

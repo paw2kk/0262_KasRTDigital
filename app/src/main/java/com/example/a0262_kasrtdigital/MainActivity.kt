@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.a0262_kasrtdigital.ui.theme._0262_KasRTDigitalTheme
+import com.example.a0262_kasrtdigital.uicontroller.PetaNavigasi
 import com.example.a0262_kasrtdigital.view.HalamanLogin
 
 class MainActivity : ComponentActivity() {
@@ -24,8 +25,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             _0262_KasRTDigitalTheme {
-                HalamanLogin(modifier = Modifier.padding(innerPadding))
-                }
+                PetaNavigasi()
             }
         }
     }

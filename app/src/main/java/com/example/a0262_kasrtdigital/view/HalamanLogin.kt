@@ -35,6 +35,7 @@ import com.example.a0262_kasrtdigital.viewmodel.PenyediaViewModel
 
 @Composable
 fun HalamanLogin(
+    onDaftarClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -116,6 +117,9 @@ fun HalamanLogin(
             } else {
                 Text(stringResource(R.string.action_login))
             }
+        }
+        TextButton(onClick = onDaftarClick) {          // baris baru
+            Text(stringResource(R.string.action_to_register))
         }
     }
 }
