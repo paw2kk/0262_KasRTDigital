@@ -1,5 +1,7 @@
 package com.example.a0262_kasrtdigital.uicontroller
 
+import com.example.a0262_kasrtdigital.view.HalamanBuatTagihan
+import com.example.a0262_kasrtdigital.view.HalamanTagihan
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -47,20 +49,31 @@ fun PetaNavigasi() {
                 onBukaWarga = { buka(DestinasiWarga.route) },
                 onBukaIuran = { buka(DestinasiIuran.route) },
                 onBukaProfil = { buka(DestinasiProfil.route) },
-                onKeluar = { ganti(DestinasiBeranda.route, DestinasiLogin.route) }
+                onKeluar = { ganti(DestinasiBeranda.route, DestinasiLogin.route) } ,
+                onBukaTagihan = { bendahara -> buka(if (bendahara) DestinasiBuatTagihan.route else DestinasiTagihan.route) }
             )
         }
+
         composable(DestinasiIuran.route) {
             HalamanIuran(onKembali = { navController.navigateUp() })
         }
+
         composable(DestinasiWarga.route) {
             HalamanWarga(onKembali = { navController.navigateUp() })
         }
+
         composable(DestinasiProfil.route) {
             HalamanProfil(
                 onKembali = { navController.navigateUp() },
                 onSelesaiWajib = { ganti(DestinasiProfil.route, DestinasiBeranda.route) }
             )
+        }
+
+        composable(DestinasiTagihan.route) {
+            HalamanTagihan(onKembali = { navController.navigateUp() })
+        }
+        composable(DestinasiBuatTagihan.route) {
+            HalamanBuatTagihan(onKembali = { navController.navigateUp() })
         }
     }
 }

@@ -96,4 +96,26 @@
     <string name="must_change_note">Ganti password sementara sebelum melanjutkan.</string>
     <string name="profile_saved">Profil berhasil disimpan</string>
     <string name="error_new_password">Minimal 8 karakter dan berbeda dari password lama</string>
+
+    <string name="label_month">Bulan</string>
+    <string name="label_year">Tahun</string>
+    <string name="label_status">Status</string>
+    <string name="option_all">Semua</string>
+    <string name="option_choose">Pilih</string>
+    <string name="bills_created">%1$d tagihan berhasil dibuat</string>
+    <string name="confirm_bills">Buat tagihan %1$s periode %2$s %3$d untuk semua warga aktif?</string>
+    <string-array name="months">
+        <item>Januari</item>
+        <item>Februari</item>
+        <item>Maret</item>
+        <item>April</item>
+        <item>Mei</item>
+        <item>Juni</item>
+        <item>Juli</item>
+        <item>Agustus</item>
+        <item>September</item>
+        <item>Oktober</item>
+        <item>November</item>
+        <item>Desember</item>
+    </string-array>
 </resources>

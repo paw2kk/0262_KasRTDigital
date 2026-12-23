@@ -32,6 +32,7 @@ fun HalamanBeranda(
     onBukaWarga: () -> Unit,
     onBukaIuran: () -> Unit,
     onBukaProfil: () -> Unit,
+    onBukaTagihan: (Boolean) -> Unit,
     onKeluar: () -> Unit,
     viewModel: BerandaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -72,6 +73,7 @@ fun HalamanBeranda(
                     R.string.menu_residents -> onBukaWarga
                     R.string.menu_dues -> onBukaIuran
                     R.string.menu_profile -> onBukaProfil
+                    R.string.menu_bills -> { { onBukaTagihan(role == "BENDAHARA") } }
                     else -> null
                 }
                 Button(
