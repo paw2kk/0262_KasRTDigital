@@ -31,4 +31,10 @@ interface ServiceApiKasRT {
 
     @DELETE("api/jenis-iuran/{id}")
     suspend fun hapusJenisIuran(@Path("id") id: String): Response<Unit>
+
+    @GET("api/warga")
+    suspend fun ambilWarga(@Query("q") cari: String): List<Warga>
+
+    @POST("api/warga/{id}/{aksi}")
+    suspend fun ubahStatusWarga(@Path("id") id: String, @Path("aksi") aksi: String): Warga
 }
