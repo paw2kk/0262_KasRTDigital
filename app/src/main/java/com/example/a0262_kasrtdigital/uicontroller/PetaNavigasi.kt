@@ -1,6 +1,5 @@
 package com.example.a0262_kasrtdigital.uicontroller
 
-
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -9,22 +8,22 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.a0262_kasrtdigital.view.HalamanBeranda
+import com.example.a0262_kasrtdigital.view.HalamanIuran
 import com.example.a0262_kasrtdigital.view.HalamanLogin
 import com.example.a0262_kasrtdigital.view.HalamanRegister
-import com.example.a0262_kasrtdigital.view.HalamanIuran
-
+import com.example.a0262_kasrtdigital.view.HalamanWarga
 
 @Composable
 fun PetaNavigasi() {
     val navController = rememberNavController()
 
+    fun buka(route: String) = navController.navigate(route) { launchSingleTop = true }
+
     NavHost(navController = navController, startDestination = DestinasiLogin.route) {
         composable(DestinasiLogin.route) {
             Scaffold { innerPadding ->
                 HalamanLogin(
-                    onDaftarClick = {
-                        navController.navigate(DestinasiRegister.route) { launchSingleTop = true }
-                    },
+                    onDaftarClick = { buka(DestinasiRegister.route) },
                     onLoginBerhasil = {
                         navController.navigate(DestinasiBeranda.route) {
                             popUpTo(DestinasiLogin.route) { inclusive = true }
@@ -39,9 +38,8 @@ fun PetaNavigasi() {
         }
         composable(DestinasiBeranda.route) {
             HalamanBeranda(
-                onBukaIuran = {
-                    navController.navigate(DestinasiIuran.route) { launchSingleTop = true }
-                },
+                onBukaWarga = { buka(DestinasiWarga.route) },
+                onBukaIuran = { buka(DestinasiIuran.route) },
                 onKeluar = {
                     navController.navigate(DestinasiLogin.route) {
                         popUpTo(DestinasiBeranda.route) { inclusive = true }
@@ -52,5 +50,8 @@ fun PetaNavigasi() {
         composable(DestinasiIuran.route) {
             HalamanIuran(onKembali = { navController.navigateUp() })
         }
+        composable(DestinasiWarga.route) {
+            HalamanWarga(onKembali = { navController.navigateUp() })
         }
     }
+}
