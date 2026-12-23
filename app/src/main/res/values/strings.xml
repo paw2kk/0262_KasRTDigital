@@ -76,4 +76,11 @@
     <string name="title_edit_due">Ubah Jenis Iuran</string>
     <string name="error_amount">Nominal harus lebih dari 0</string>
     <string name="confirm_delete_due">Hapus jenis iuran %1$s?</string>
+
+    <string name="search_resident">Cari nama atau NIK</string>
+    <string name="status_active">Aktif</string>
+    <string name="status_inactive">Nonaktif</string>
+    <string name="action_deactivate">Nonaktifkan</string>
+    <string name="action_activate">Aktifkan</string>
+    <string name="confirm_status">%1$s akun %2$s?</string>
 </resources>
