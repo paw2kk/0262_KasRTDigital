@@ -69,4 +69,6 @@
     <string name="action_to_register">Belum punya akun? Daftar</string>
 
     <string name="beranda_role">Masuk sebagai %1$s</string>
+
+    <string name="search_due">Cari nama iuran</string>
 </resources>
