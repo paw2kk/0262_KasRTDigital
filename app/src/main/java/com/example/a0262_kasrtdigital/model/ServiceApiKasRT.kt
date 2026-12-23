@@ -44,4 +44,10 @@ interface ServiceApiKasRT {
 
     @POST("api/warga/{id}/{aksi}")
     suspend fun ubahStatusWarga(@Path("id") id: String, @Path("aksi") aksi: String): Warga
+
+    @GET("api/profile")
+    suspend fun ambilProfil(): Profil
+
+    @PATCH("api/profile")
+    suspend fun ubahProfil(@Body request: ProfilRequest): ProfilResponse
 }

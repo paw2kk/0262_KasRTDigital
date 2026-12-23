@@ -27,7 +27,13 @@ class PenyimpananSesi(private val context: Context) {
             if (refresh != null) it[kunciRefresh] = refresh else it.remove(kunciRefresh)
         }
     }
-
+    // Ganti password membuat token lama tidak berlaku
+    suspend fun simpanToken(token: String, refresh: String?) {
+        context.dataStore.edit {
+            it[kunciToken] = token
+            if (refresh != null) it[kunciRefresh] = refresh else it.remove(kunciRefresh)
+        }
+    }
     suspend fun hapus() {
         context.dataStore.edit { it.clear() }
     }
