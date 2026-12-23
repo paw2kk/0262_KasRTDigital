@@ -1,3 +1,61 @@
 <resources>
     <string name="app_name">0262_KasRTDigital</string>
+    <!-- Umum -->
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_add">Tambah</string>
+    <string name="action_search">Cari</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="loading">Memuat…</string>
+    <string name="empty_data">Belum ada data</string>
+    <string name="error_network">Tidak dapat terhubung ke server</string>
+    <string name="error_required">Kolom ini wajib diisi</string>
+
+    <!-- Autentikasi -->
+    <string name="title_login">Masuk</string>
+    <string name="title_register">Daftar Akun</string>
+    <string name="label_nik">NIK</string>
+    <string name="label_full_name">Nama Lengkap</string>
+    <string name="label_phone">Nomor HP</string>
+    <string name="label_password">Password</string>
+    <string name="action_login">Masuk</string>
+    <string name="action_register">Daftar</string>
+    <string name="action_logout">Keluar</string>
+    <string name="error_nik">NIK harus 16 digit angka</string>
+    <string name="error_password">Password minimal 8 karakter</string>
+    <string name="error_phone">Nomor HP harus 9 sampai 15 digit</string>
+
+    <!-- Menu -->
+    <string name="menu_dashboard">Beranda</string>
+    <string name="menu_residents">Data Warga</string>
+    <string name="menu_dues">Jenis Iuran</string>
+    <string name="menu_bills">Tagihan</string>
+    <string name="menu_payments">Verifikasi</string>
+    <string name="menu_profile">Profil</string>
+
+    <!-- Iuran dan tagihan -->
+    <string name="label_due_name">Nama Iuran</string>
+    <string name="label_amount">Nominal</string>
+    <string name="label_period">Periode</string>
+    <string name="label_description">Deskripsi</string>
+    <string name="action_create_bills">Buat Tagihan Massal</string>
+    <string name="status_unpaid">Belum Bayar</string>
+    <string name="status_pending">Menunggu Verifikasi</string>
+    <string name="status_paid">Lunas</string>
+    <string name="status_rejected">Ditolak</string>
+
+    <!-- Pembayaran -->
+    <string name="action_pick_gallery">Pilih dari Galeri</string>
+    <string name="action_take_photo">Ambil Foto</string>
+    <string name="action_upload_proof">Unggah Bukti</string>
+    <string name="action_approve">Setujui</string>
+    <string name="action_reject">Tolak</string>
+    <string name="label_reject_reason">Alasan Penolakan</string>
+    <string name="confirm_delete">Yakin ingin menghapus data ini?</string>
+
+    <!-- Dashboard -->
+    <string name="label_overdue_residents">Warga Menunggak</string>
+    <string name="label_waiting_verification">Menunggu Verifikasi</string>
 </resources>
