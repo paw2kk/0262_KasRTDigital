@@ -13,6 +13,7 @@ private const val BASE_URL = "http://paw.tailcd0c5e.ts.net/"
 
 interface ContainerApp {
     val repositoriAuth: RepositoriAuth
+    val repositoriIuran: RepositoriIuran
 }
 
 class ContainerAplikasi(context: Context) : ContainerApp {
@@ -38,6 +39,8 @@ class ContainerAplikasi(context: Context) : ContainerApp {
         .addConverterFactory(GsonConverterFactory.create())
         .build()
         .create(ServiceApiKasRT::class.java)
+
+    override val repositoriIuran: RepositoriIuran by lazy { JaringanRepositoriIuran(api) }
 
     override val repositoriAuth: RepositoriAuth by lazy { JaringanRepositoriAuth(api, sesi) }
 }
