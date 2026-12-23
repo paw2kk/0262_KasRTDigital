@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.a0262_kasrtdigital.view.HalamanBeranda
 import com.example.a0262_kasrtdigital.view.HalamanLogin
 import com.example.a0262_kasrtdigital.view.HalamanRegister
 
@@ -21,12 +22,26 @@ fun PetaNavigasi() {
                     onDaftarClick = {
                         navController.navigate(DestinasiRegister.route) { launchSingleTop = true }
                     },
+                    onLoginBerhasil = {
+                        navController.navigate(DestinasiBeranda.route) {
+                            popUpTo(DestinasiLogin.route) { inclusive = true }
+                        }
+                    },
                     modifier = Modifier.padding(innerPadding)
                 )
             }
         }
         composable(DestinasiRegister.route) {
             HalamanRegister(onKembali = { navController.navigateUp() })
+        }
+        composable(DestinasiBeranda.route) {
+            HalamanBeranda(
+                onKeluar = {
+                    navController.navigate(DestinasiLogin.route) {
+                        popUpTo(DestinasiBeranda.route) { inclusive = true }
+                    }
+                }
+            )
         }
     }
 }

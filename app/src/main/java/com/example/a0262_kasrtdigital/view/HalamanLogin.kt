@@ -17,6 +17,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,11 +37,16 @@ import com.example.a0262_kasrtdigital.viewmodel.PenyediaViewModel
 @Composable
 fun HalamanLogin(
     onDaftarClick: () -> Unit,
+    onLoginBerhasil: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: AuthViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val state = viewModel.uiState
     var lihatPassword by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(state.user) {
+        if (state.user != null) onLoginBerhasil()
+    }
 
     Column(
         modifier = modifier
@@ -101,10 +107,6 @@ fun HalamanLogin(
             Text(text = pesan, color = MaterialTheme.colorScheme.error)
         }
 
-        state.user?.let {
-            Text(stringResource(R.string.login_success, it.namaLengkap, it.role))
-        }
-
         Button(
             onClick = viewModel::login,
             enabled = !state.loading,
@@ -118,7 +120,8 @@ fun HalamanLogin(
                 Text(stringResource(R.string.action_login))
             }
         }
-        TextButton(onClick = onDaftarClick) {          // baris baru
+
+        TextButton(onClick = onDaftarClick) {
             Text(stringResource(R.string.action_to_register))
         }
     }
