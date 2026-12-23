@@ -1,57 +1,44 @@
 package com.example.a0262_kasrtdigital.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val SkemaTerang = lightColorScheme(
+    primary = Tosca,
+    onPrimary = Permukaan,
+    primaryContainer = ToscaMuda,
+    onPrimaryContainer = ToscaGelap,
+    secondary = Amber,
+    onSecondary = Permukaan,
+    background = Latar,
+    onBackground = TeksUtama,
+    surface = Permukaan,
+    onSurface = TeksUtama
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val SkemaGelap = darkColorScheme(
+    primary = ToscaTerang,
+    onPrimary = ToscaGelap,
+    primaryContainer = Tosca,
+    onPrimaryContainer = ToscaMuda,
+    secondary = AmberTerang,
+    onSecondary = TeksUtama,
+    background = LatarGelap,
+    onBackground = TeksTerang,
+    surface = PermukaanGelap,
+    onSurface = TeksTerang
 )
 
 @Composable
 fun _0262_KasRTDigitalTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) SkemaGelap else SkemaTerang,
         typography = Typography,
         content = content
     )
