@@ -1,7 +1,7 @@
 package com.example.a0262_kasrtdigital.repositori
 
 import android.content.Context
-import com.example.a0262_kasrtdigital.model.PenyimpananBukti.
+import com.example.a0262_kasrtdigital.model.PenyimpananBukti
 import com.example.a0262_kasrtdigital.model.PenyimpananSesi
 import com.example.a0262_kasrtdigital.model.ServiceApiKasRT
 import kotlinx.coroutines.runBlocking
@@ -10,16 +10,15 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-const val BASE_URL = "http://paw.tailcd0c5e.ts.net/"
+const val BASE_URL = "http://paw.tailcd0c5e.ts.net:3000/"
 
 interface ContainerApp {
+    val client: OkHttpClient
     val repositoriAuth: RepositoriAuth
     val repositoriIuran: RepositoriIuran
     val repositoriWarga: RepositoriWarga
-
     val repositoriTagihan: RepositoriTagihan
-
-    val client: OkHttpClient
+    val repositoriPembayaran: RepositoriPembayaran
 }
 
 class ContainerAplikasi(context: Context) : ContainerApp {
@@ -46,15 +45,13 @@ class ContainerAplikasi(context: Context) : ContainerApp {
         .build()
         .create(ServiceApiKasRT::class.java)
 
-    override val repositoriIuran: RepositoriIuran by lazy { JaringanRepositoriIuran(api) }
-
     override val repositoriAuth: RepositoriAuth by lazy { JaringanRepositoriAuth(api, sesi) }
-
+    override val repositoriIuran: RepositoriIuran by lazy { JaringanRepositoriIuran(api) }
     override val repositoriWarga: RepositoriWarga by lazy { JaringanRepositoriWarga(api) }
-
-    override val repositoriTagihan: RepositoriTagihan by lazy { JaringanRepositoriTagihan(api,
-        PenyimpananBukti(context)
-    )
-
-
+    override val repositoriTagihan: RepositoriTagihan by lazy {
+        JaringanRepositoriTagihan(api, PenyimpananBukti(context))
+    }
+    override val repositoriPembayaran: RepositoriPembayaran by lazy {
+        JaringanRepositoriPembayaran(api)
+    }
 }

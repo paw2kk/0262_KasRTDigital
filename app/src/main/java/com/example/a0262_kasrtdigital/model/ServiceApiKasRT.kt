@@ -16,12 +16,20 @@ import retrofit2.http.Query
 
 interface ServiceApiKasRT {
 
+    // Autentikasi dan profil
     @POST("api/auth/login")
     suspend fun login(@Body request: LoginRequest): LoginResponse
 
     @POST("api/auth/register")
     suspend fun register(@Body request: RegisterRequest): PesanResponse
 
+    @GET("api/profile")
+    suspend fun ambilProfil(): Profil
+
+    @PATCH("api/profile")
+    suspend fun ubahProfil(@Body request: ProfilRequest): ProfilResponse
+
+    // Jenis iuran
     @GET("api/jenis-iuran")
     suspend fun ambilJenisIuran(@Query("q") cari: String): List<JenisIuran>
 
@@ -37,6 +45,7 @@ interface ServiceApiKasRT {
     @DELETE("api/jenis-iuran/{id}")
     suspend fun hapusJenisIuran(@Path("id") id: String): Response<Unit>
 
+    // Warga
     @GET("api/warga")
     suspend fun ambilWarga(@Query("q") cari: String): List<Warga>
 
@@ -49,12 +58,7 @@ interface ServiceApiKasRT {
     @POST("api/warga/{id}/{aksi}")
     suspend fun ubahStatusWarga(@Path("id") id: String, @Path("aksi") aksi: String): Warga
 
-    @GET("api/profile")
-    suspend fun ambilProfil(): Profil
-
-    @PATCH("api/profile")
-    suspend fun ubahProfil(@Body request: ProfilRequest): ProfilResponse
-
+    // Tagihan dan bukti pembayaran
     @GET("api/tagihan/saya")
     suspend fun ambilTagihanSaya(
         @Query("q") cari: String?,
@@ -84,4 +88,20 @@ interface ServiceApiKasRT {
 
     @DELETE("api/tagihan/{id}/bukti")
     suspend fun hapusBukti(@Path("id") id: String): Response<Unit>
+
+    // Verifikasi
+    @GET("api/pembayaran")
+    suspend fun ambilPembayaran(@Query("status") status: String): List<Pembayaran>
+
+    @POST("api/pembayaran/{id}/setujui")
+    suspend fun setujuiPembayaran(
+        @Path("id") id: String,
+        @Body request: VerifikasiRequest
+    ): VerifikasiResponse
+
+    @POST("api/pembayaran/{id}/tolak")
+    suspend fun tolakPembayaran(
+        @Path("id") id: String,
+        @Body request: VerifikasiRequest
+    ): VerifikasiResponse
 }
