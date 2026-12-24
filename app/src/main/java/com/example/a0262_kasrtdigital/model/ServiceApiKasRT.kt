@@ -1,12 +1,16 @@
 package com.example.a0262_kasrtdigital.model
 
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -61,4 +65,23 @@ interface ServiceApiKasRT {
 
     @POST("api/tagihan/massal")
     suspend fun buatTagihanMassal(@Body request: TagihanMassalRequest): TagihanMassalResponse
+
+    @Multipart
+    @POST("api/tagihan/{id}/bukti")
+    suspend fun unggahBukti(
+        @Path("id") id: String,
+        @Part bukti: MultipartBody.Part,
+        @Part("bukti_local_path") path: RequestBody
+    ): PesanResponse
+
+    @Multipart
+    @PUT("api/tagihan/{id}/bukti")
+    suspend fun gantiBukti(
+        @Path("id") id: String,
+        @Part bukti: MultipartBody.Part,
+        @Part("bukti_local_path") path: RequestBody
+    ): PesanResponse
+
+    @DELETE("api/tagihan/{id}/bukti")
+    suspend fun hapusBukti(@Path("id") id: String): Response<Unit>
 }

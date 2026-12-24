@@ -9,9 +9,10 @@ data class Tagihan(
     @SerializedName("periode_tahun") val tahun: Int,
     @SerializedName("nominal_tagihan") val nominal: Double,
     @SerializedName("status_tagihan") val status: String,
-    @SerializedName("alasan_penolakan") val alasanPenolakan: String?
+    @SerializedName("alasan_penolakan") val alasanPenolakan: String?,
+    @SerializedName("bukti_filename") val buktiFilename: String?,
+    @SerializedName("bukti_local_path") val buktiLocalPath: String?
 )
-
 data class TagihanMassalRequest(
     @SerializedName("jenis_iuran_id") val jenisIuranId: String,
     @SerializedName("periode_bulan") val bulan: Int,

@@ -1,6 +1,7 @@
 package com.example.a0262_kasrtdigital.repositori
 
 import android.content.Context
+import com.example.a0262_kasrtdigital.model.PenyimpananBukti.
 import com.example.a0262_kasrtdigital.model.PenyimpananSesi
 import com.example.a0262_kasrtdigital.model.ServiceApiKasRT
 import kotlinx.coroutines.runBlocking
@@ -9,7 +10,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-private const val BASE_URL = "http://paw.tailcd0c5e.ts.net/"
+const val BASE_URL = "http://paw.tailcd0c5e.ts.net/"
 
 interface ContainerApp {
     val repositoriAuth: RepositoriAuth
@@ -17,13 +18,15 @@ interface ContainerApp {
     val repositoriWarga: RepositoriWarga
 
     val repositoriTagihan: RepositoriTagihan
+
+    val client: OkHttpClient
 }
 
 class ContainerAplikasi(context: Context) : ContainerApp {
 
     private val sesi = PenyimpananSesi(context)
 
-    private val client = OkHttpClient.Builder()
+    override val client = OkHttpClient.Builder()
         .addInterceptor { chain ->
             val token = runBlocking { sesi.ambilToken() }
             val request = chain.request().newBuilder()
@@ -49,6 +52,9 @@ class ContainerAplikasi(context: Context) : ContainerApp {
 
     override val repositoriWarga: RepositoriWarga by lazy { JaringanRepositoriWarga(api) }
 
-    override val repositoriTagihan: RepositoriTagihan by lazy { JaringanRepositoriTagihan(api) }
+    override val repositoriTagihan: RepositoriTagihan by lazy { JaringanRepositoriTagihan(api,
+        PenyimpananBukti(context)
+    )
+
 
 }
