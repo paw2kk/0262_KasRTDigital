@@ -3,6 +3,7 @@ package com.example.a0262_kasrtdigital.repositori
 import android.content.Context
 import com.example.a0262_kasrtdigital.model.PenyimpananBukti
 import com.example.a0262_kasrtdigital.model.PenyimpananSesi
+import com.example.a0262_kasrtdigital.model.ServiceApiDashboard
 import com.example.a0262_kasrtdigital.model.ServiceApiKasRT
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -19,6 +20,7 @@ interface ContainerApp {
     val repositoriWarga: RepositoriWarga
     val repositoriTagihan: RepositoriTagihan
     val repositoriPembayaran: RepositoriPembayaran
+    val repositoriDashboard: RepositoriDashboard
 }
 
 class ContainerAplikasi(context: Context) : ContainerApp {
@@ -38,12 +40,13 @@ class ContainerAplikasi(context: Context) : ContainerApp {
         })
         .build()
 
-    private val api = Retrofit.Builder()
+    private val retrofit = Retrofit.Builder()
         .baseUrl(BASE_URL)
         .client(client)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
-        .create(ServiceApiKasRT::class.java)
+
+    private val api = retrofit.create(ServiceApiKasRT::class.java)
 
     override val repositoriAuth: RepositoriAuth by lazy { JaringanRepositoriAuth(api, sesi) }
     override val repositoriIuran: RepositoriIuran by lazy { JaringanRepositoriIuran(api) }
@@ -53,5 +56,8 @@ class ContainerAplikasi(context: Context) : ContainerApp {
     }
     override val repositoriPembayaran: RepositoriPembayaran by lazy {
         JaringanRepositoriPembayaran(api)
+    }
+    override val repositoriDashboard: RepositoriDashboard by lazy {
+        JaringanRepositoriDashboard(retrofit.create(ServiceApiDashboard::class.java))
     }
 }
