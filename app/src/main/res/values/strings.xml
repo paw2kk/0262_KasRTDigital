@@ -118,4 +118,9 @@
         <item>November</item>
         <item>Desember</item>
     </string-array>
+
+    <string name="action_view_proof">Lihat Bukti</string>
+    <string name="proof_description">Foto bukti pembayaran</string>
+    <string name="error_photo">Foto tidak dapat dibaca</string>
+    <string name="confirm_delete_proof">Yakin ingin menghapus bukti pembayaran ini?</string>
 </resources>

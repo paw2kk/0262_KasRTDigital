@@ -33,6 +33,7 @@ import com.example.a0262_kasrtdigital.ui.theme.StatusDitolak
 import com.example.a0262_kasrtdigital.ui.theme.StatusLunas
 import com.example.a0262_kasrtdigital.ui.theme.StatusMenunggu
 import com.example.a0262_kasrtdigital.util.formatRupiah
+import com.example.a0262_kasrtdigital.viewmodel.BuktiViewModel
 import com.example.a0262_kasrtdigital.viewmodel.PenyediaViewModel
 import com.example.a0262_kasrtdigital.viewmodel.TagihanViewModel
 import java.time.LocalDate
@@ -52,7 +53,8 @@ private fun labelStatus(status: String?) = when (status) {
 @Composable
 fun HalamanTagihan(
     onKembali: () -> Unit,
-    viewModel: TagihanViewModel = viewModel(factory = PenyediaViewModel.Factory)
+    viewModel: TagihanViewModel = viewModel(factory = PenyediaViewModel.Factory),
+    buktiViewModel: BuktiViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val state = viewModel.uiState
     val bulan = stringArrayResource(R.array.months)
@@ -132,15 +134,19 @@ fun HalamanTagihan(
                         dimensionResource(R.dimen.spacing_s)
                     )
                 ) {
-                    items(state.daftar, key = { it.id }) { KartuTagihan(it) }
+                    items(state.daftar, key = { it.id }) { tagihan ->
+                        KartuTagihan(tagihan) { buktiViewModel.buka(tagihan) }
+                    }
                 }
             }
         }
     }
+
+    DialogBukti(buktiViewModel) { viewModel.muat() }
 }
 
 @Composable
-private fun KartuTagihan(tagihan: Tagihan) {
+private fun KartuTagihan(tagihan: Tagihan, onBukti: () -> Unit) {
     val bulan = stringArrayResource(R.array.months)
     val warna = when (tagihan.status) {
         "MENUNGGU_VERIFIKASI" -> StatusMenunggu
@@ -166,6 +172,14 @@ private fun KartuTagihan(tagihan: Tagihan) {
             }
             tagihan.alasanPenolakan?.let {
                 Text(it, color = MaterialTheme.colorScheme.error)
+            }
+            TextButton(onClick = onBukti) {
+                Text(
+                    stringResource(
+                        if (tagihan.buktiFilename == null) R.string.action_upload_proof
+                        else R.string.action_view_proof
+                    )
+                )
             }
         }
     }
