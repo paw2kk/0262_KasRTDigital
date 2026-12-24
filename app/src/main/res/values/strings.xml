@@ -128,4 +128,6 @@
 
     <string name="overdue_detail">%1$d tagihan, total %2$s</string>
     <string name="action_open_verification">Buka Verifikasi</string>
+
+    <string name="search_payment">Cari nama warga atau iuran</string>
 </resources>

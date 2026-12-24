@@ -5,9 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.a0262_kasrtdigital"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.a0262_kasrtdigital"
@@ -33,6 +31,7 @@ android {
     buildFeatures {
         compose = true
     }
+    compileSdkMinor = 1
 }
 
 dependencies {

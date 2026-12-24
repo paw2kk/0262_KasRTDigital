@@ -13,7 +13,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-const val BASE_URL = "http://paw.tailcd0c5e.ts.net:3000/"
+const val BASE_URL = "http://100.125.56.94:3000/"
 
 interface ContainerApp {
     val client: OkHttpClient

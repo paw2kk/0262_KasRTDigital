@@ -16,6 +16,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -70,6 +71,13 @@ fun HalamanVerifikasi(
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_s)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            OutlinedTextField(
+                value = state.cari,
+                onValueChange = viewModel::ubahCari,
+                label = { Text(stringResource(R.string.search_payment)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
             Pilihan(
                 label = stringResource(R.string.label_status),
                 terpilih = stringResource(labelStatus(state.status)),
@@ -88,13 +96,13 @@ fun HalamanVerifikasi(
                         Text(stringResource(R.string.action_retry))
                     }
                 }
-                state.daftar.isEmpty() -> Text(stringResource(R.string.empty_data))
+                state.hasil.isEmpty() -> Text(stringResource(R.string.empty_data))
                 else -> LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_s)
                     )
                 ) {
-                    items(state.daftar, key = { it.id }) { pembayaran ->
+                    items(state.hasil, key = { it.id }) { pembayaran ->
                         KartuPembayaran(pembayaran) { viewModel.tinjau(pembayaran) }
                     }
                 }

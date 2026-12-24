@@ -26,11 +26,18 @@ data class Tinjauan(
 
 data class VerifikasiUiState(
     val status: String = "MENUNGGU_VERIFIKASI",
+    val cari: String = "",
     val daftar: List<Pembayaran> = emptyList(),
     val loading: Boolean = true,
     val pesan: Pesan? = null,
     val tinjauan: Tinjauan? = null
-)
+) {
+    val hasil: List<Pembayaran>
+        get() = daftar.filter {
+            it.namaWarga.contains(cari.trim(), ignoreCase = true) ||
+                    it.namaIuran.contains(cari.trim(), ignoreCase = true)
+        }
+}
 
 class VerifikasiViewModel(private val repositori: RepositoriPembayaran) : ViewModel() {
 
@@ -48,13 +55,17 @@ class VerifikasiViewModel(private val repositori: RepositoriPembayaran) : ViewMo
         muat()
     }
 
+    fun ubahCari(kata: String) {
+        uiState = uiState.copy(cari = kata)
+    }
+
     fun muat() {
         pemuatan?.cancel()
         pemuatan = viewModelScope.launch {
             uiState = uiState.copy(loading = true, pesan = null)
             uiState = try {
-                val hasil = repositori.ambil(uiState.status)
-                uiState.copy(daftar = hasil, loading = false)
+                val data = repositori.ambil(uiState.status)
+                uiState.copy(daftar = data, loading = false)
             } catch (e: HttpException) {
                 uiState.copy(loading = false, pesan = Pesan(server = e.pesanServer()))
             } catch (e: IOException) {
