@@ -72,6 +72,10 @@ fun HalamanBeranda(
         ) {
             role?.let { Text(stringResource(R.string.beranda_role, it)) }
 
+            if (role == "BENDAHARA") {
+                RingkasanDashboard(onBukaVerifikasi = onBukaVerifikasi)
+            }
+
             menu.forEach { (judul, aksi) ->
                 Button(
                     onClick = aksi,

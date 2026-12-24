@@ -28,6 +28,7 @@ object PenyediaViewModel {
         }
         initializer { BuktiViewModel(aplikasiKasRT().container.repositoriTagihan) }
         initializer { VerifikasiViewModel(aplikasiKasRT().container.repositoriPembayaran) }
+        initializer { DashboardViewModel(aplikasiKasRT().container.repositoriDashboard) }
     }
 }
 

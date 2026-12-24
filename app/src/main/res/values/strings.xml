@@ -125,4 +125,7 @@
     <string name="confirm_delete_proof">Yakin ingin menghapus bukti pembayaran ini?</string>
 
     <string name="status_approved">Disetujui</string>
+
+    <string name="overdue_detail">%1$d tagihan, total %2$s</string>
+    <string name="action_open_verification">Buka Verifikasi</string>
 </resources>
