@@ -3,10 +3,16 @@ package com.example.a0262_kasrtdigital.uicontroller
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.a0262_kasrtdigital.model.StatusSesi
 import com.example.a0262_kasrtdigital.view.HalamanBeranda
 import com.example.a0262_kasrtdigital.view.HalamanBuatTagihan
 import com.example.a0262_kasrtdigital.view.HalamanIuran
@@ -16,10 +22,25 @@ import com.example.a0262_kasrtdigital.view.HalamanRegister
 import com.example.a0262_kasrtdigital.view.HalamanTagihan
 import com.example.a0262_kasrtdigital.view.HalamanVerifikasi
 import com.example.a0262_kasrtdigital.view.HalamanWarga
+import com.example.a0262_kasrtdigital.viewmodel.PenyediaViewModel
+import com.example.a0262_kasrtdigital.viewmodel.SesiViewModel
 
 @Composable
-fun PetaNavigasi() {
+fun PetaNavigasi(
+    sesiViewModel: SesiViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
     val navController = rememberNavController()
+    val statusSesi by sesiViewModel.status.collectAsStateWithLifecycle()
+    val status = statusSesi ?: return
+
+    // Ditentukan sekali saat aplikasi dibuka
+    val tujuanAwal = rememberSaveable {
+        when (status) {
+            StatusSesi.MASUK -> DestinasiBeranda.route
+            StatusSesi.WAJIB_GANTI -> DestinasiProfil.route
+            StatusSesi.KELUAR -> DestinasiLogin.route
+        }
+    }
 
     fun buka(route: String) = navController.navigate(route) { launchSingleTop = true }
 
@@ -29,7 +50,7 @@ fun PetaNavigasi() {
 
     val kembali: () -> Unit = { navController.navigateUp() }
 
-    NavHost(navController = navController, startDestination = DestinasiLogin.route) {
+    NavHost(navController = navController, startDestination = tujuanAwal) {
         composable(DestinasiLogin.route) {
             Scaffold { innerPadding ->
                 HalamanLogin(
@@ -57,7 +78,8 @@ fun PetaNavigasi() {
                 },
                 onBukaVerifikasi = { buka(DestinasiVerifikasi.route) },
                 onBukaProfil = { buka(DestinasiProfil.route) },
-                onKeluar = { ganti(DestinasiBeranda.route, DestinasiLogin.route) }
+                // Perpindahan ke login ditangani pengamat sesi di bawah
+                onKeluar = {}
             )
         }
         composable(DestinasiWarga.route) { HalamanWarga(onKembali = kembali) }
@@ -70,6 +92,17 @@ fun PetaNavigasi() {
                 onKembali = kembali,
                 onSelesaiWajib = { ganti(DestinasiProfil.route, DestinasiBeranda.route) }
             )
+        }
+    }
+
+    // Logout atau sesi kedaluwarsa mengembalikan pengguna ke login
+    LaunchedEffect(status) {
+        val rute = navController.currentDestination?.route
+        val halamanPublik = listOf(DestinasiLogin.route, DestinasiRegister.route)
+        if (status == StatusSesi.KELUAR && rute != null && rute !in halamanPublik) {
+            navController.navigate(DestinasiLogin.route) {
+                popUpTo(navController.graph.id) { inclusive = true }
+            }
         }
     }
 }
