@@ -31,8 +31,9 @@ import com.example.a0262_kasrtdigital.viewmodel.PenyediaViewModel
 fun HalamanBeranda(
     onBukaWarga: () -> Unit,
     onBukaIuran: () -> Unit,
-    onBukaProfil: () -> Unit,
     onBukaTagihan: (Boolean) -> Unit,
+    onBukaVerifikasi: () -> Unit,
+    onBukaProfil: () -> Unit,
     onKeluar: () -> Unit,
     viewModel: BerandaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -42,15 +43,19 @@ fun HalamanBeranda(
         if (viewModel.sudahKeluar) onKeluar()
     }
 
-    val menu = when (role) {
+    val menu: List<Pair<Int, () -> Unit>> = when (role) {
         "BENDAHARA" -> listOf(
-            R.string.menu_residents,
-            R.string.menu_dues,
-            R.string.menu_bills,
-            R.string.menu_payments,
-            R.string.menu_profile
+            R.string.menu_residents to onBukaWarga,
+            R.string.menu_dues to onBukaIuran,
+            R.string.menu_bills to { onBukaTagihan(true) },
+            R.string.menu_payments to onBukaVerifikasi,
+            R.string.menu_profile to onBukaProfil
         )
-        "WARGA" -> listOf(R.string.menu_dues, R.string.menu_bills, R.string.menu_profile)
+        "WARGA" -> listOf(
+            R.string.menu_dues to onBukaIuran,
+            R.string.menu_bills to { onBukaTagihan(false) },
+            R.string.menu_profile to onBukaProfil
+        )
         else -> emptyList()
     }
 
@@ -67,18 +72,9 @@ fun HalamanBeranda(
         ) {
             role?.let { Text(stringResource(R.string.beranda_role, it)) }
 
-            menu.forEach { judul ->
-                // null berarti halamannya belum dibuat
-                val aksi: (() -> Unit)? = when (judul) {
-                    R.string.menu_residents -> onBukaWarga
-                    R.string.menu_dues -> onBukaIuran
-                    R.string.menu_profile -> onBukaProfil
-                    R.string.menu_bills -> { { onBukaTagihan(role == "BENDAHARA") } }
-                    else -> null
-                }
+            menu.forEach { (judul, aksi) ->
                 Button(
-                    onClick = { aksi?.invoke() },
-                    enabled = aksi != null,
+                    onClick = aksi,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(dimensionResource(R.dimen.button_height))

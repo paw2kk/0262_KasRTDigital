@@ -11,13 +11,13 @@ object PenyediaViewModel {
         initializer { AuthViewModel(aplikasiKasRT().container.repositoriAuth) }
         initializer { RegisterViewModel(aplikasiKasRT().container.repositoriAuth) }
         initializer { BerandaViewModel(aplikasiKasRT().container.repositoriAuth) }
+        initializer { ProfilViewModel(aplikasiKasRT().container.repositoriAuth) }
         initializer {
             IuranViewModel(
                 aplikasiKasRT().container.repositoriIuran,
                 aplikasiKasRT().container.repositoriAuth
             )
         }
-        initializer { ProfilViewModel(aplikasiKasRT().container.repositoriAuth) }
         initializer { WargaViewModel(aplikasiKasRT().container.repositoriWarga) }
         initializer { TagihanViewModel(aplikasiKasRT().container.repositoriTagihan) }
         initializer {
@@ -27,6 +27,7 @@ object PenyediaViewModel {
             )
         }
         initializer { BuktiViewModel(aplikasiKasRT().container.repositoriTagihan) }
+        initializer { VerifikasiViewModel(aplikasiKasRT().container.repositoriPembayaran) }
     }
 }
 

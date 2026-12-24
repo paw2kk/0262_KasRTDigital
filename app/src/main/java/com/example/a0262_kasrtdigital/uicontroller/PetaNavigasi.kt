@@ -1,7 +1,5 @@
 package com.example.a0262_kasrtdigital.uicontroller
 
-import com.example.a0262_kasrtdigital.view.HalamanBuatTagihan
-import com.example.a0262_kasrtdigital.view.HalamanTagihan
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -10,10 +8,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.a0262_kasrtdigital.view.HalamanBeranda
+import com.example.a0262_kasrtdigital.view.HalamanBuatTagihan
 import com.example.a0262_kasrtdigital.view.HalamanIuran
 import com.example.a0262_kasrtdigital.view.HalamanLogin
 import com.example.a0262_kasrtdigital.view.HalamanProfil
 import com.example.a0262_kasrtdigital.view.HalamanRegister
+import com.example.a0262_kasrtdigital.view.HalamanTagihan
+import com.example.a0262_kasrtdigital.view.HalamanVerifikasi
 import com.example.a0262_kasrtdigital.view.HalamanWarga
 
 @Composable
@@ -25,6 +26,8 @@ fun PetaNavigasi() {
     fun ganti(dari: String, ke: String) = navController.navigate(ke) {
         popUpTo(dari) { inclusive = true }
     }
+
+    val kembali: () -> Unit = { navController.navigateUp() }
 
     NavHost(navController = navController, startDestination = DestinasiLogin.route) {
         composable(DestinasiLogin.route) {
@@ -41,39 +44,32 @@ fun PetaNavigasi() {
                 )
             }
         }
-        composable(DestinasiRegister.route) {
-            HalamanRegister(onKembali = { navController.navigateUp() })
-        }
+        composable(DestinasiRegister.route) { HalamanRegister(onKembali = kembali) }
         composable(DestinasiBeranda.route) {
             HalamanBeranda(
                 onBukaWarga = { buka(DestinasiWarga.route) },
                 onBukaIuran = { buka(DestinasiIuran.route) },
+                onBukaTagihan = { bendahara ->
+                    buka(
+                        if (bendahara) DestinasiBuatTagihan.route
+                        else DestinasiTagihan.route
+                    )
+                },
+                onBukaVerifikasi = { buka(DestinasiVerifikasi.route) },
                 onBukaProfil = { buka(DestinasiProfil.route) },
-                onKeluar = { ganti(DestinasiBeranda.route, DestinasiLogin.route) } ,
-                onBukaTagihan = { bendahara -> buka(if (bendahara) DestinasiBuatTagihan.route else DestinasiTagihan.route) }
+                onKeluar = { ganti(DestinasiBeranda.route, DestinasiLogin.route) }
             )
         }
-
-        composable(DestinasiIuran.route) {
-            HalamanIuran(onKembali = { navController.navigateUp() })
-        }
-
-        composable(DestinasiWarga.route) {
-            HalamanWarga(onKembali = { navController.navigateUp() })
-        }
-
+        composable(DestinasiWarga.route) { HalamanWarga(onKembali = kembali) }
+        composable(DestinasiIuran.route) { HalamanIuran(onKembali = kembali) }
+        composable(DestinasiTagihan.route) { HalamanTagihan(onKembali = kembali) }
+        composable(DestinasiBuatTagihan.route) { HalamanBuatTagihan(onKembali = kembali) }
+        composable(DestinasiVerifikasi.route) { HalamanVerifikasi(onKembali = kembali) }
         composable(DestinasiProfil.route) {
             HalamanProfil(
-                onKembali = { navController.navigateUp() },
+                onKembali = kembali,
                 onSelesaiWajib = { ganti(DestinasiProfil.route, DestinasiBeranda.route) }
             )
-        }
-
-        composable(DestinasiTagihan.route) {
-            HalamanTagihan(onKembali = { navController.navigateUp() })
-        }
-        composable(DestinasiBuatTagihan.route) {
-            HalamanBuatTagihan(onKembali = { navController.navigateUp() })
         }
     }
 }
