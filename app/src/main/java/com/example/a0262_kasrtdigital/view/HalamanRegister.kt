@@ -77,10 +77,15 @@ private fun FormRegister(viewModel: RegisterViewModel, modifier: Modifier) {
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_s))
     ) {
+        LogoAplikasi(Modifier.align(Alignment.CenterHorizontally))
+
         Text(
             text = stringResource(R.string.register_subtitle),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.spacing_s))
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = dimensionResource(R.dimen.spacing_s))
         )
 
         KolomInput(
