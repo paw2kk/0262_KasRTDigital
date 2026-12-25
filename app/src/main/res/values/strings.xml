@@ -134,4 +134,10 @@
     <string name="register_subtitle">Isi data sesuai KTP. Akun aktif setelah disetujui Bendahara.</string>
     <string name="register_success_title">Pendaftaran terkirim</string>
     <string name="action_back_to_login">Kembali ke halaman masuk</string>
+
+    <string name="home_greeting">Selamat datang</string>
+    <string name="role_bendahara">Bendahara RT</string>
+    <string name="role_warga">Warga</string>
+    <string name="confirm_logout">Yakin ingin keluar dari akun ini?</string>
+    <string name="note_create_bills">Tagihan dibuat untuk semua warga aktif. Warga yang sudah punya tagihan pada periode yang sama dilewati.</string>
 </resources>
