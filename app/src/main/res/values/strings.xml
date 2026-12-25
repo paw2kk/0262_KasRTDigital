@@ -130,4 +130,8 @@
     <string name="action_open_verification">Buka Verifikasi</string>
 
     <string name="search_payment">Cari nama warga atau iuran</string>
+
+    <string name="register_subtitle">Isi data sesuai KTP. Akun aktif setelah disetujui Bendahara.</string>
+    <string name="register_success_title">Pendaftaran terkirim</string>
+    <string name="action_back_to_login">Kembali ke halaman masuk</string>
 </resources>
