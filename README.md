@@ -1,155 +1,63 @@
-# 0262_KasRTDigital
+# 0262_KasRTDigital — Aplikasi Manajemen Iuran & Kas RT Digital
 
-**KasRT Digital** adalah aplikasi Android berbasis **Kotlin** dan **Jetpack Compose** yang dirancang untuk membantu pengurus RT dalam mengelola administrasi keuangan dan data warga secara digital. Aplikasi ini menggunakan arsitektur **MVVM** (Model-View-ViewModel) dengan pola **Repository** serta terintegrasi dengan API backend untuk manajemen data dan autentikasi.
+**KasRT Digital** merupakan aplikasi Android berbasis **Kotlin Jetpack Compose** dengan arsitektur **MVVM** (*Model-View-ViewModel*) dan pola **Repository** yang dikembangkan untuk membantu pengurus RT dalam mengelola administrasi keuangan, data warga, jenis iuran, tagihan, serta verifikasi pembayaran secara digital. Aplikasi ini terhubung melalui REST API (Retrofit) ke layanan *backend* untuk pengolahan data operasional secara terpusat, serta dilengkapi dengan manajemen sesi dan pembaruan token otomatis menggunakan **DataStore**.
 
-## ✨ Fitur Utama
+## Arsitektur Aplikasi & Layer Data
 
-Berdasarkan struktur kode dan antarmuka aplikasi, fitur-fitur utama yang tersedia meliputi:
+Lapisan aplikasi **KasRT Digital** dirancang dengan pemisahan tanggung jawab (*separation of concerns*) yang jelas untuk menjaga kemudahan pemeliharaan:
 
-* **Autentikasi & Manajemen Sesi**
-  * Registrasi dan Login pengguna (`HalamanLogin`, `HalamanRegister`).
-  * Penyimpanan sesi dan pembaruan token otomatis (`PenyimpananSesi`, `PembaruToken`).
-* **Beranda & Ringkasan Dashboard**
-  * Menampilkan ringkasan informasi keuangan/kas RT secara cepat (`HalamanBeranda`, `RingkasanDashboard`).
-* **Manajemen Data Warga**
-  * Mengelola daftar dan informasi warga (`HalamanWarga`, `DialogWarga`).
-* **Manajemen Jenis Iuran**
-  * Menambah, melihat, dan mengelola kategori/jenis iuran RT (`HalamanIuran`, `DialogIuran`).
-* **Manajemen Tagihan**
-  * Melihat daftar tagihan dan membuat tagihan baru untuk warga (`HalamanTagihan`, `HalamanBuatTagihan`).
-* **Verifikasi & Bukti Pembayaran**
-  * Verifikasi pembayaran iuran yang masuk beserta tampilan bukti pembayaran (`HalamanVerifikasi`, `DialogBukti`, `PenyimpananBukti`).
-* **Profil Pengguna**
-  * Menampilkan dan mengelola informasi profil pengurus/pengguna (`HalamanProfil`).
-* **Utilitas**
-  * Pemformatan mata uang otomatis ke format Rupiah (`FormatRupiah`).
+- **Antarmuka Pengguna (Jetpack Compose & Material 3):** Seluruh layar (`Halaman*`), komponen input, dan dialog (`Dialog*`) dibangun secara deklaratif menggunakan Kotlin Jetpack Compose dengan tema warna dan tipografi yang disesuaikan dengan identitas logo **KasRT Digital**.
+- **State Management & Logika Bisnis (MVVM):** Setiap layar terhubung dengan `ViewModel` masing-masing (`AuthViewModel`, `BerandaViewModel`, `WargaViewModel`, `IuranViewModel`, `TagihanViewModel`, `VerifikasiViewModel`, `ProfilViewModel`, dll.) yang diinisialisasi melalui `PenyediaViewModel`.
+- **Networking & Manajemen Sesi (Retrofit, DataStore & Coil):** Komunikasi data berformat JSON ditangani oleh Retrofit (`ServiceApiKasRT`, `ServiceApiDashboard`), autentikasi sesi disimpan secara persisten menggunakan **DataStore** (`PenyimpananSesi`) lengkap dengan pembaruan token otomatis (`PembaruToken`), serta pemuatan gambar bukti pembayaran menggunakan **Coil**.
+- **Penyimpanan Lokal Bukti Pembayaran:** Mendukung unggah bukti pembayaran dari galeri maupun kamera serta penyimpanan salinan foto bukti di perangkat (`PenyimpananBukti`).
 
-## 🏗️ Arsitektur & Struktur Proyek
+## Progres Proyek
 
-Proyek ini menerapkan arsitektur **MVVM (Model-View-ViewModel)** dengan pemisahan layer yang jelas:
+### Pengembangan Fitur Aplikasi *(Done)*
+- [x] **Autentikasi & Manajemen Sesi**
+  — Registrasi akun, login, login otomatis, logout ke server, kewajiban ganti password sementara, serta pembaruan token otomatis menggunakan DataStore.
+- [x] **Beranda & Ringkasan Dashboard**
+  — Menampilkan menu sesuai peran pengguna (Pengurus/Bendahara & Warga) serta ringkasan informasi kas RT.
+- [x] **Manajemen Data Warga**
+  — Menampilkan, menambah, dan mengubah data warga RT.
+- [x] **Manajemen Jenis Iuran**
+  — Menambah, mengubah, menghapus, dan mencari kategori/jenis iuran RT lengkap dengan pemformatan mata uang Rupiah.
+- [x] **Manajemen Tagihan**
+  — Pembuatan tagihan massal oleh pengurus dan tampilan daftar tagihan bagi warga.
+- [x] **Unggah Bukti & Verifikasi Pembayaran**
+  — Unggah foto bukti pembayaran dari galeri/kamera, penyimpanan salinan lokal di perangkat, pencarian data pembayaran, dan verifikasi pembayaran oleh bendahara.
+- [x] **Profil Pengguna**
+  — Menampilkan dan mengelola informasi profil pengguna serta pembaruan kata sandi.
 
-```text
-app/src/main/java/com/example/a0262_kasrtdigital/
-├── model/          # Data class, API Service (ServiceApiKasRT, ServiceApiDashboard), manajemen sesi & token
-├── repositori/     # Implementasi pola Repository & Dependency Injection (ContainerApp)
-├── ui/theme/       # Konfigurasi tema Jetpack Compose (Color, Theme, Type)
-├── uicontroller/   # Definisi rute & peta navigasi (PetaNavigasi, Destinasi*)
-├── util/           # Fungsi bantu/utilitas (FormatRupiah)
-├── view/           # Komponen UI / layar aplikasi (Halaman*, Dialog*, komponen input)
-├── viewmodel/      # Logika bisnis & state management untuk setiap halaman
-├── AplikasiKasRT.kt
-└── MainActivity.kt
-```
+#### Riwayat Commit Aplikasi Android (Dec 18 – Dec 30, 2026)
 
-## 🛠️ Teknologi yang Digunakan
+| Bagian / Modul | Kode Commit |
+| :--- | :--- |
+| **Konfigurasi, Gradle & Manifest** | [`6382b01`](https://github.com/paw2kk/0262_KasRTDigital/commit/6382b01), [`5af63a0`](https://github.com/paw2kk/0262_KasRTDigital/commit/5af63a0), [`a1edacd`](https://github.com/paw2kk/0262_KasRTDigital/commit/a1edacd), [`f581655`](https://github.com/paw2kk/0262_KasRTDigital/commit/f581655), [`12788ad`](https://github.com/paw2kk/0262_KasRTDigital/commit/12788ad), [`221c587`](https://github.com/paw2kk/0262_KasRTDigital/commit/221c587), [`f719d45`](https://github.com/paw2kk/0262_KasRTDigital/commit/f719d45) |
+| **Resources, Tema & Aset** | [`8824c4b`](https://github.com/paw2kk/0262_KasRTDigital/commit/8824c4b), [`7f3cfa1`](https://github.com/paw2kk/0262_KasRTDigital/commit/7f3cfa1), [`36ade49`](https://github.com/paw2kk/0262_KasRTDigital/commit/36ade49), [`be922ef`](https://github.com/paw2kk/0262_KasRTDigital/commit/be922ef), [`8ce4918`](https://github.com/paw2kk/0262_KasRTDigital/commit/8ce4918), [`a7d1786`](https://github.com/paw2kk/0262_KasRTDigital/commit/a7d1786), [`4518c12`](https://github.com/paw2kk/0262_KasRTDigital/commit/4518c12), [`df0b5c8`](https://github.com/paw2kk/0262_KasRTDigital/commit/df0b5c8) |
+| **Data Models & Endpoint API** | [`2bcdc0d`](https://github.com/paw2kk/0262_KasRTDigital/commit/2bcdc0d), [`7935854`](https://github.com/paw2kk/0262_KasRTDigital/commit/7935854), [`ffa10d1`](https://github.com/paw2kk/0262_KasRTDigital/commit/ffa10d1), [`96f6c74`](https://github.com/paw2kk/0262_KasRTDigital/commit/96f6c74), [`adbd040`](https://github.com/paw2kk/0262_KasRTDigital/commit/adbd040), [`df2e967`](https://github.com/paw2kk/0262_KasRTDigital/commit/df2e967), [`084d27e`](https://github.com/paw2kk/0262_KasRTDigital/commit/084d27e) |
+| **DataStore, Sesi & Penyimpanan** | [`a4daf09`](https://github.com/paw2kk/0262_KasRTDigital/commit/a4daf09), [`4c339f6`](https://github.com/paw2kk/0262_KasRTDigital/commit/4c339f6), [`6c684ad`](https://github.com/paw2kk/0262_KasRTDigital/commit/6c684ad), [`1ae9252`](https://github.com/paw2kk/0262_KasRTDigital/commit/1ae9252) |
+| **Repositori & DI (ContainerApp)** | [`efe1178`](https://github.com/paw2kk/0262_KasRTDigital/commit/efe1178), [`b639ff9`](https://github.com/paw2kk/0262_KasRTDigital/commit/b639ff9), [`74e5d1a`](https://github.com/paw2kk/0262_KasRTDigital/commit/74e5d1a), [`5cc5952`](https://github.com/paw2kk/0262_KasRTDigital/commit/5cc5952), [`aef09e4`](https://github.com/paw2kk/0262_KasRTDigital/commit/aef09e4), [`48d3cf7`](https://github.com/paw2kk/0262_KasRTDigital/commit/48d3cf7), [`bcda376`](https://github.com/paw2kk/0262_KasRTDigital/commit/bcda376) |
+| **Utils & Error Handler** | [`23103a9`](https://github.com/paw2kk/0262_KasRTDigital/commit/23103a9), [`2f630d6`](https://github.com/paw2kk/0262_KasRTDigital/commit/2f630d6), [`f9d0fc1`](https://github.com/paw2kk/0262_KasRTDigital/commit/f9d0fc1) |
+| **ViewModel & State Management** | [`e7eab61`](https://github.com/paw2kk/0262_KasRTDigital/commit/e7eab61), [`1edad67`](https://github.com/paw2kk/0262_KasRTDigital/commit/1edad67), [`6906204`](https://github.com/paw2kk/0262_KasRTDigital/commit/6906204), [`200abb8`](https://github.com/paw2kk/0262_KasRTDigital/commit/200abb8), [`0b27ba9`](https://github.com/paw2kk/0262_KasRTDigital/commit/0b27ba9), [`75d9b9b`](https://github.com/paw2kk/0262_KasRTDigital/commit/75d9b9b) |
+| **UI Components & Navigation** | [`ff7353d`](https://github.com/paw2kk/0262_KasRTDigital/commit/ff7353d), [`5fc406d`](https://github.com/paw2kk/0262_KasRTDigital/commit/5fc406d), [`76b1bb3`](https://github.com/paw2kk/0262_KasRTDigital/commit/76b1bb3), [`4b16126`](https://github.com/paw2kk/0262_KasRTDigital/commit/4b16126), [`2db5d9d`](https://github.com/paw2kk/0262_KasRTDigital/commit/2db5d9d) |
+| **UI Screens (Halaman & Fitur)** | [`3182181`](https://github.com/paw2kk/0262_KasRTDigital/commit/3182181), [`ce6ac45`](https://github.com/paw2kk/0262_KasRTDigital/commit/ce6ac45), [`73c3005`](https://github.com/paw2kk/0262_KasRTDigital/commit/73c3005), [`9934947`](https://github.com/paw2kk/0262_KasRTDigital/commit/9934947), [`f87bca8`](https://github.com/paw2kk/0262_KasRTDigital/commit/f87bca8), [`49c9985`](https://github.com/paw2kk/0262_KasRTDigital/commit/49c9985), [`a76bb1d`](https://github.com/paw2kk/0262_KasRTDigital/commit/a76bb1d), [`4b07448`](https://github.com/paw2kk/0262_KasRTDigital/commit/4b07448), [`bf4d198`](https://github.com/paw2kk/0262_KasRTDigital/commit/bf4d198), [`95e5e89`](https://github.com/paw2kk/0262_KasRTDigital/commit/95e5e89), [`a77fa83`](https://github.com/paw2kk/0262_KasRTDigital/commit/a77fa83), [`e0c95f9`](https://github.com/paw2kk/0262_KasRTDigital/commit/e0c95f9), [`dbb7668`](https://github.com/paw2kk/0262_KasRTDigital/commit/dbb7668), [`71ff870`](https://github.com/paw2kk/0262_KasRTDigital/commit/71ff870), [`768ca0c`](https://github.com/paw2kk/0262_KasRTDigital/commit/768ca0c), [`7d8ab53`](https://github.com/paw2kk/0262_KasRTDigital/commit/7d8ab53), [`f7b05a4`](https://github.com/paw2kk/0262_KasRTDigital/commit/f7b05a4), [`ed5a953`](https://github.com/paw2kk/0262_KasRTDigital/commit/ed5a953), [`584c51f`](https://github.com/paw2kk/0262_KasRTDigital/commit/584c51f) |
+| **Entry Point (Application)** | [`74b7505`](https://github.com/paw2kk/0262_KasRTDigital/commit/74b7505) |
+| **Initial Commit & Docs** | [`e49b262`](https://github.com/paw2kk/0262_KasRTDigital/commit/e49b262), [`414b9d6`](https://github.com/paw2kk/0262_KasRTDigital/commit/414b9d6) |
 
-* **Bahasa Pemrograman:** Kotlin (2.0.0)
-* **UI Toolkit:** Jetpack Compose (Material 3)
-* **Arsitektur:** MVVM + Repository Pattern
-* **Navigasi:** Compose Navigation (`PetaNavigasi`)
-* **Build System:** Gradle (Kotlin DSL & Version Catalog `libs.versions.toml`)
-* **Networking:** REST API Client (`ServiceApiKasRT`, `ServiceApiDashboard`)
+## Fitur Utama
 
-## 📅 Progres Pengembangan (Commit History)
-
-Berikut adalah riwayat progres pengembangan aplikasi secara kronologis beserta kode *commit*-nya:
-
-### 30 Desember 2026
-* **Commit `414b9d6`** : membuat file README.md
-
-### 25 Desember 2026
-* **Commit `df0b5c8`** : tambah ikon menu
-* **Commit `584c51f`** : perbarui halaman register dan tambah layar konfirmasi
-* **Commit `ed5a953`** : perbarui halaman register dan tambah layar konfirmasi
-* **Commit `f7b05a4`** : perbarui tampilan halaman login
-* **Commit `4518c12`** : tambah logo aplikasi
-* **Commit `a7d1786`** : sesuaikan tema warna dengan logo
-
-### 24 Desember 2026
-* **Commit `8ce4918`** : tambah aset drawable logo kasrt dan logo kasrt teks
-* **Commit `7d8ab53`** : tambah pencarian pada verifikasi pembayaran
-* **Commit `f719d45`** : naikkan Kotlin ke 2.5.0 agar kompatibel dengan Coil
-* **Commit `1ae9252`** : login otomatis dan logout ke server
-* **Commit `6c684ad`** : tambah pembaruan token otomatis
-* **Commit `df2e967`** : tambah data ringkasan dashboard
-* **Commit `084d27e`** : tambah data ringkasan dashboard
-* **Commit `768ca0c`** : verifikasi pembayaran oleh bendahara
-* **Commit `bcda376`** : tambah data dan repositori verifikasi
-* **Commit `71ff870`** : unggah bukti pembayaran dari galeri dan kamera
-* **Commit `48d3cf7`** : tambah unggah dan hapus bukti di repositori
-* **Commit `4c339f6`** : simpan salinan foto bukti di perangkat
-
-### 23 Desember 2026
-* **Commit `dbb7668`** : tagihan massal dan daftar tagihan warga
-* **Commit `aef09e4`** : tambah data dan repositori tagihan
-* **Commit `e0c95f9`** : wajibkan ganti password sementara
-* **Commit `a77fa83`** : buat halaman profil
-* **Commit `adbd040`** : tambah data dan endpoint profil
-* **Commit `95e5e89`** : tambah dan ubah data warga
-* **Commit `2db5d9d`** : hubungkan menu data warga
-* **Commit `bf4d198`** : buat halaman data warga
-* **Commit `75d9b9b`** : tambah WargaViewModel
-* **Commit `5cc5952`** : tambah repositori warga
-* **Commit `96f6c74`** : tambah model dan endpoint warga
-* **Commit `4b07448`** : tambah, ubah, dan hapus jenis iuran
-* **Commit `a76bb1d`** : tambah operasi ubah data jenis iuran
-* **Commit `4b16126`** : hubungkan beranda ke jenis iuran
-* **Commit `49c9985`** : buat halaman daftar jenis iuran
-* **Commit `f9d0fc1`** : tambah format rupiah
-* **Commit `0b27ba9`** : tambah IuranViewModel dengan pencarian
-* **Commit `74e5d1a`** : tambah repositori iuran
-* **Commit `ffa10d1`** : tambah model dan endpoint jenis iuran
-* **Commit `f87bca8`** : buat beranda sesuai peran
-* **Commit `9934947`** : buat beranda sesuai peran
-* **Commit `200abb8`** : tambah BerandaViewModel
-* **Commit `2f630d6`** : pisahkan pembaca pesan error
-* **Commit `76b1bb3`** : hubungkan login dan register
-* **Commit `5fc406d`** : tambah destinasi navigasi
-* **Commit `73c3005`** : buat halaman register
-* **Commit `ff7353d`** : tambah komponen input
-* **Commit `6906204`** : tambah RegisterViewModel
-* **Commit `23103a9`** : pisahkan pembaca pesan error
-* **Commit `be922ef`** : tambah teks register
-* **Commit `ce6ac45`** : tampilkan halaman login
-* **Commit `3182181`** : buat halaman login
-* **Commit `1edad67`** : tambah factory ViewModel
-* **Commit `e7eab61`** : tambah AuthViewModel untuk login
-* **Commit `36ade49`** : tambah teks halaman login
-* **Commit `221c587`** : daftarkan AplikasiKasRT di manifest
-* **Commit `74b7505`** : tambah kelas Application
-* **Commit `b639ff9`** : konfigurasi Retrofit dan container aplikasi
-* **Commit `efe1178`** : tambah repositori autentikasi
-* **Commit `a4daf09`** : simpan sesi login dengan DataStore
-* **Commit `12788ad`** : Enable cleartext traffic in AndroidManifest
-* **Commit `f581655`** : minta izin jaringan lokal saat aplikasi dibuka
-* **Commit `a1edacd`** : tambah izin internet
-* **Commit `7935854`** : tambah endpoint login dan register
-* **Commit `2bcdc0d`** : tambah model data autentikasi
-* **Commit `7f3cfa1`** : atur tema warna dan tipografi
-* **Commit `8824c4b`** : tambah struktur package, dimens, dan string
-* **Commit `5af63a0`** : tambah dependensi navigation, retrofit, datastore, dan coil
-* **Commit `6382b01`** : Fix package declaration syntax in MainActivity and update project settings
-
-### 18 Desember 2026
-* **Commit `e49b262`** : Initial commit
-
-## 🚀 Cara Menjalankan Proyek
-
-1. **Clone repositori ini:**
-   ```bash
-   git clone https://github.com/paw2kk/0262_KasRTDigital.git
-   ```
-2. **Buka di Android Studio:**
-   * Buka Android Studio.
-   * Pilih **Open** dan arahkan ke folder `0262_KasRTDigital`.
-3. **Sinkronisasi Gradle:**
-   * Tunggu hingga Android Studio selesai melakukan sinkronisasi dependensi dari `build.gradle.kts` dan `gradle/libs.versions.toml`.
-4. **Konfigurasi Endpoint API (Jika Diperlukan):**
-   * Sesuaikan alamat server/base URL backend pada `ContainerApp.kt` atau file konfigurasi API terkait agar terhubung dengan server Anda.
-5. **Jalankan Aplikasi:**
-   * Hubungkan perangkat Android fisik atau jalankan Emulator.
-   * Klik tombol **Run (▶)** di Android Studio.
-
-## 📄 Lisensi
-
-Proyek ini dibuat untuk keperluan pembelajaran dan pengembangan aplikasi **KasRT Digital**. Silakan sesuaikan lisensi sesuai kebutuhan repositori Anda.
+1. **Autentikasi & Manajemen Sesi**
+   Registrasi akun, login, login otomatis, logout ke server, kewajiban ganti kata sandi sementara, dan pembaruan token otomatis.
+2. **Beranda & Ringkasan Dashboard**
+   Menampilkan menu navigasi sesuai peran pengguna serta ringkasan statistik/informasi kas RT.
+3. **Manajemen Data Warga**
+   Menampilkan daftar warga, menambah data warga baru, dan memperbarui informasi warga.
+4. **Manajemen Jenis Iuran**
+   Tambah, ubah, hapus, dan cari kategori/jenis iuran RT dengan format nominal Rupiah.
+5. **Manajemen Tagihan**
+   Pembuatan tagihan massal oleh pengurus dan daftar tagihan untuk warga.
+6. **Unggah Bukti & Verifikasi Pembayaran**
+   Unggah foto bukti pembayaran dari galeri maupun kamera, penyimpanan salinan lokal, pencarian transaksi, dan verifikasi pembayaran oleh bendahara.
+7. **Profil Pengguna**
+   Melihat dan mengelola informasi profil akun pengguna.
